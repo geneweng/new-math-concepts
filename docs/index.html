@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 能从旧证明中创造新概念吗？ · 新数学概念</title>
+  <meta name="description" content="从一个五顶点图开始，探索 AI 如何压缩旧证明、发现共同的计数关系，再用它研究哈密顿圈覆盖。附 12,111 张图的穷举结果与可复现实验。">
+  <meta name="theme-color" content="#f9f8f3">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="experiment.js" defer></script>
+</head>
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="mark.svg" width="34" height="34" alt="">新数学概念</a>
+    <nav aria-label="章节">
+      <a href="#graph">图论实验</a><a href="#proof">证明压缩</a><a href="#results">实验结果</a>
+    </nav>
+    <a class="repo" href="https://github.com/geneweng/new-math-concepts">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="intro">
+      <div class="eyebrow">研究笔记 <span>01</span> <i></i> 图论</div>
+      <h1 id="title">AI 能从旧证明中<br>创造<em>新概念</em>吗？</h1>
+      <p>如果一个概念能让已有的证明更短，还能帮我们解决别的问题，该怎样衡量它的价值？从一个只有五个顶点的图开始。</p>
+      <div class="actions">
+        <a class="primary" href="#graph">阅读研究 <span aria-hidden="true">↓</span></a>
+        <a class="link" href="https://github.com/geneweng/new-math-concepts/blob/main/PROOFS.md">完整证明 ↗</a>
+      </div>
+    </div>
+
+    <figure aria-label="交互图示，五个顶点的哈密顿圈覆盖">
+      <svg class="diagram" viewBox="0 0 500 400" role="img" aria-labelledby="diagram-title diagram-desc">
+        <title id="diagram-title">五个顶点，九条边</title>
+        <desc id="diagram-desc">三角形 ABC 的每个顶点都与 x 和 y 相连。下方按钮可以切换高亮的圈。</desc>
+        <defs>
+          <pattern id="grid" width="20" height="20" x="10" y="8" patternUnits="userSpaceOnUse">
+            <path d="M0 20V0H20" fill="none" stroke="#d0cabc" stroke-width="1"/>
+          </pattern>
+          <radialGradient id="fade"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+          <mask id="mask"><rect width="500" height="400" fill="url(#fade)"/></mask>
+        </defs>
+        <rect width="500" height="400" fill="url(#grid)" mask="url(#mask)"/>
+        <g class="guide" transform="translate(250 208)">
+          <circle r="164"/><circle r="183" stroke-dasharray="2 5"/>
+          <path d="M-226 0H226M0 -200V190M-210 -5v10m420 -10v10"/>
+        </g>
+        <path class="edges" d="M250 44 406 157 346 341 154 341 94 157Z M250 44 346 341 94 157 M250 44 154 341 406 157"/>
+        <path id="tour" d="M250 44 346 341 406 157 154 341 94 157Z"/>
+        <path id="inside" d="M250 44 346 341"/>
+        <g class="points">
+          <g transform="translate(250 44)"><circle r="21"/><text y="8">A</text></g>
+          <g transform="translate(346 341)"><circle r="21"/><text y="8">B</text></g>
+          <g transform="translate(154 341)"><circle r="21"/><text y="8">C</text></g>
+          <g class="outside" transform="translate(406 157)"><circle r="19"/><text y="6">x</text></g>
+          <g class="outside" transform="translate(94 157)"><circle r="19"/><text y="6">y</text></g>
+        </g>
+      </svg>
+      <figcaption>
+        <div class="controls" role="group" aria-label="选择要查看的哈密顿圈">
+          <button type="button" aria-pressed="true">圈 1</button>
+          <button type="button" aria-pressed="false">圈 2</button>
+          <button type="button" aria-pressed="false">圈 3</button>
+          <button type="button" aria-pressed="false">全部</button>
+        </div>
+        <div class="caption" aria-live="polite" aria-atomic="true"><span id="route">A → B → x → C → y → A</span><b id="covered">覆盖 AB</b></div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <article>
+    <section class="chapter" id="graph">
+      <h2><span>01</span>图论实验</h2>
+      <div>
+        <h3>覆盖九条边，至少要几个圈？</h3>
+        <p>图中有一个三角形 <i>ABC</i>，另外两点 <i>x</i> 和 <i>y</i> 各自连到三角形的三个顶点，彼此不相连。沿边走一圈，经过每个顶点恰好一次再回到起点，就得到一个哈密顿圈。</p>
+        <p>每个圈用掉 5 条边。要让 9 条边都至少出现一次，选两个圈够吗？试着切换<a href="#title">上图中的三个圈</a>，留意橙红色的边。</p>
+        <p>由于 <i>x</i> 和 <i>y</i> 互不相邻，经过它们要用掉 4 条不同的边。每圈只剩 1 条边可用于三角形，所以<strong>至少需要 3 个圈</strong>。图中的三个圈分别用了 AB、BC 和 CA，合起来也覆盖了其余六条边。</p>
+        <h4>把问题推广到任意顶点集</h4>
+        <p>在图 <i>G</i> 中，取非空真顶点子集 <i>S</i>。删去它后，剩下的连通分量数记作 <i>c</i>(<i>G</i> − <i>S</i>)。一个哈密顿圈在 <i>S</i> 内能使用的边数，最多是</p>
+        <div class="formula"><i>B</i><sub>G</sub>(<i>S</i>) = |<i>S</i>| − <i>c</i>(<i>G</i> − <i>S</i>)</div>
+        <p>每个外部分量至少需要两条圈边进出。<i>S</i> 中一共有 2|<i>S</i>| 个圈边的端点，每用一条内部边又要花掉两个端点。取 <i>S</i> = {A, B, C}，内部边的上限正好是 3 − 2 = 1。</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="proof">
+      <h2><span>02</span>证明压缩</h2>
+      <div>
+        <h3>程序怎样找到共同的推理？</h3>
+        <p>我们把 6 条有关圈、路径和路径覆盖的命题写成计数目标。程序先为每题搜索证明，再从 278 个可复用的子证明中挑出一个引理。每个事实、引用和结束符都计入长度。</p>
+        <div class="bars" aria-label="固定编码下的证明长度">
+          <div>分别证明 <strong>54 字节</strong><div><i style="width:100%"></i></div></div>
+          <div>复用一般分量数界 <strong>44 字节</strong><div><i style="width:81.48%"></i></div></div>
+          <div>复用选出的引理 <strong>36 字节</strong><div><i style="width:66.67%"></i></div></div>
+        </div>
+        <details>
+          <summary>展开共同引理的推导</summary>
+          <p>让生成子图 <i>H</i> 是一个哈密顿圈或若干互不相交的路径，单点也算路径。记路径分量数为 <i>p</i>，圈取 0。在 <i>S</i> 内有 <i>e</i> 条 <i>H</i> 的边、<i>d</i> 个路径端点，单点路径计两个端点。</p>
+          <p>删去 <i>S</i> 后，<i>H</i> 剩下一个森林。用剩余顶点数减去剩余边数，可得它有 |<i>S</i>| + <i>p</i> − <i>e</i> − <i>d</i> 个分量。加回 <i>G</i> 中其余的边，分量数不会增加。因此</p>
+          <div class="formula"><i>e</i> + <i>d</i> ≤ |<i>S</i>| + <i>p</i> − <i>c</i>(<i>G</i> − <i>S</i>)</div>
+          <p>对哈密顿圈，令 <i>p</i> = <i>d</i> = 0，就得到了前面的内部边数上限。</p>
+        </details>
+        <p>把两道关于禁用边的题去掉，剩余证明仍能从 36 字节压到 23 字节。但这时最短的引理丢掉了内部边数，无法直接用它计算每圈可覆盖多少条边。<strong>压缩率本身不足以衡量概念的价值。</strong></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="results">
+      <h2><span>03</span>实验结果</h2>
+      <div>
+        <h3>这个上限能解决多少新问题？</h3>
+        <p>对每个顶点集，用内部边总数除以单圈上限，向上取整，就能估计至少需要多少个圈。若上限为负，或上限为零却有内部边，则无法覆盖。我们把这些下界与最大度下界取最大值，再与独立求解器算出的精确答案比较。</p>
+        <p>在 12,111 张有 3 至 8 个顶点的非同构连通简单图中，2,972 张可以覆盖。下表只统计这些有解图中，下界恰好等于最少圈数的次数。</p>
+        <div class="switch" role="group" aria-label="按顶点数筛选"><button aria-pressed="true">所有图</button><button aria-pressed="false">3 至 7 阶</button><button aria-pressed="false">8 阶</button></div>
+        <table aria-live="polite">
+          <thead><tr><th scope="col">计数方法</th><th id="total" scope="col">命中数 / 2,972</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">仅最大度</th><td>1,534</td></tr>
+            <tr><th scope="row">最大度与重复边计数</th><td>2,471</td></tr>
+            <tr class="accent"><th scope="row">最大度与内部边上限</th><td>2,762</td></tr>
+            <tr><th scope="row">三者取最大值</th><td>2,851</td></tr>
+            <tr><th scope="row">再扣除每圈必用的边</th><td>2,929</td></tr>
+          </tbody>
+        </table>
+        <p class="note">最后一行是研究反例后的修订，扣除了与度为 2 的顶点相连的边。合并所有阶数后，仍有 43 张有解图未达到修订后的下界。</p>
+        <h4>从实验走向一般命题</h4>
+        <p>把一个有 <i>s</i> 个点的完全图和一个有 <i>t</i> 个点的独立集相连，加入两侧之间的全部边。当 1 ≤ <i>t</i> &lt; <i>s</i> 时，最少圈数恰好为</p>
+        <div class="formula">⌈ <i>s</i>(<i>s</i> − 1) / [2(<i>s</i> − <i>t</i>)] ⌉</div>
+        <p>内部边数给出了下界，已有的顶点拆分定理则保证这个界可以达到。对于所有连通完全多部图，最大度和内部边上限合用也总能给出精确答案吗？57 张小图上没有反例，一般情形仍是本实验的猜想。</p>
+        <h4>AI 在实验中做了什么？</h4>
+        <p>语言模型选取题目、计数事实和迁移任务，程序在给定语言中合成证明、提取引理并检验图例。模型事先考虑过覆盖问题，结果可能受选题影响。内部边上限也能从经典割约束推出，精确公式的文献首创性尚未确认。</p>
+        <div class="resources">
+          <a href="https://github.com/geneweng/new-math-concepts/blob/main/PROOFS.md">数学证明与参考文献 ↗</a>
+          <a href="https://github.com/geneweng/new-math-concepts/blob/main/EVALUATION.md">AI 盲测方案 ↗</a>
+          <a href="https://github.com/geneweng/new-math-concepts#复现">复现实验 ↗</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</main>
+<footer class="wrap"><a href="https://github.com/geneweng/new-math-concepts">geneweng / new-math-concepts ↗</a><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>
