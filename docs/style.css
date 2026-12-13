@@ -104,3 +104,48 @@ footer{border-top:1px solid var(--line);padding:32px 0;font:14px/1.6 Georgia,"Pi
   footer{font-size:12px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* The three-edge cut in the HCSD preprint */
+.hero .english{font:italic clamp(17px,1.75vw,23px)/1.4 Georgia,serif;margin:-10px 0 22px}
+.join svg{display:block;width:100%;margin:16px auto 6px}
+.join path{fill:none;stroke-linecap:round}
+.join .active{stroke:var(--ink);stroke-width:2.8}
+.join .unused{stroke:#c5c5bd;stroke-width:1.8;stroke-dasharray:5 5}
+.join .bridges{stroke:var(--red);stroke-width:4.5}
+.join-nodes circle{fill:var(--ink)}
+.join-nodes text,.piece-names{font:20px Georgia,serif;text-anchor:middle;fill:white}
+.join-nodes text{dominant-baseline:central}
+.join-nodes.right circle{stroke:var(--ink);stroke-width:2.3;fill:var(--paper)}
+.join-nodes.right text,.piece-names{fill:var(--ink)}
+.piece-names{font:italic 23px Georgia,serif}
+.wiring,.cycle-choice{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:8px}
+.wiring button{min-width:116px}
+.join .caption{font:500 15px/1.5 "Helvetica Neue","PingFang SC",sans-serif}
+.join .caption b{font-weight:500}
+.comparison{margin:28px 0;font-variant-numeric:tabular-nums}
+.comparison tr>:not(:first-child){text-align:center}
+#graph figure{margin:24px auto 34px}
+#graph .diagram{max-width:440px}
+.chapter>div{min-width:0}
+@media(max-width:1020px){
+  .cycle-choice button{padding:6px 12px}
+  .join .caption,.join .caption b{font-size:13px}
+  nav{gap:22px;margin-right:26px}
+  .repo{padding-left:24px}
+}
+@media(max-width:760px){
+  .hero .english{margin:0 0 18px}
+  .cycle-choice button{padding:6px clamp(8px,2.9vw,15px)}
+  .join svg{margin:12px auto}
+  .join .caption b{padding-left:9px;margin-left:9px}
+  .comparison{font-size:clamp(12px,3.5vw,15px)}
+  .distance{font-size:clamp(15px,4.6vw,22px)}
+  .actions{gap:22px}
+}
+@media(max-width:760px){
+  .hero{padding:32px 0}
+  .hero .english{margin:-4px 0 12px}
+  .hero .actions{margin-top:16px}
+  .join{margin-top:24px}
+  .join svg{margin:7px auto}
+}

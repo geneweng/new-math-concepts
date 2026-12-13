@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI 能从旧证明中创造新概念吗？ · 新数学概念</title>
-  <meta name="description" content="从一个五顶点图开始，探索 AI 如何压缩旧证明、发现共同的计数关系，再用它研究哈密顿圈覆盖。附 12,111 张图的穷举结果与可复现实验。">
+  <title>哈密顿圈覆盖替换距离 · Hamilton Cover Substitution Distance · HCSD</title>
+  <meta name="description" content="切换 11 顶点图的两条连接边，看最少圈数为何从 3 变成 4。阅读哈密顿圈覆盖替换距离（HCSD）预印本，探索 AI 如何从旧证明中发现有用的概念。">
   <meta name="theme-color" content="#f9f8f3">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="experiment.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=hcsd">
+  <script src="experiment.js?v=hcsd" defer></script>
 </head>
 <body id="top">
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top"><img src="mark.svg" width="34" height="34" alt="">新数学概念</a>
     <nav aria-label="章节">
-      <a href="#graph">图论实验</a><a href="#proof">证明压缩</a><a href="#results">实验结果</a>
+      <a href="#hcsd">替换距离</a><a href="#graph">五顶点示例</a><a href="#proof">证明压缩</a><a href="#results">实验结果</a>
     </nav>
     <a class="repo" href="https://github.com/geneweng/new-math-concepts">GitHub <span aria-hidden="true">↗</span></a>
   </div>
@@ -23,15 +23,94 @@
 <main class="wrap">
   <section class="hero" aria-labelledby="title">
     <div class="intro">
-      <div class="eyebrow">研究笔记 <span>01</span> <i></i> 图论</div>
-      <h1 id="title">AI 能从旧证明中<br>创造<em>新概念</em>吗？</h1>
-      <p>如果一个概念能让已有的证明更短，还能帮我们解决别的问题，该怎样衡量它的价值？从一个只有五个顶点的图开始。</p>
+      <div class="eyebrow">图论预印本 <i></i> HCSD</div>
+      <h1 id="title">哈密顿圈覆盖<br><em>替换距离</em></h1>
+      <div class="english" lang="en">Hamilton Cover Substitution Distance</div>
+      <p>把两条橙色边的左端对调，覆盖全图的最少圈数就从 3 变成了 4。为什么要多用一个圈？</p>
       <div class="actions">
-        <a class="primary" href="#graph">阅读研究 <span aria-hidden="true">↓</span></a>
-        <a class="link" href="https://github.com/geneweng/new-math-concepts/blob/main/PROOFS.md">完整证明 ↗</a>
+        <a class="primary" href="#hcsd">看懂这个例子 <span aria-hidden="true">↓</span></a>
+        <a class="link" href="https://raw.githubusercontent.com/geneweng/new-math-concepts/main/output/pdf/hamilton-cover-substitution-distance.pdf">论文 PDF ↗</a>
       </div>
     </div>
+    <figure id="join" class="join" aria-label="论文第六节的十一顶点图。切换接法，再逐个查看哈密顿圈。">
+      <div class="wiring" role="group" aria-label="左侧连接方式">
+        <button aria-pressed="true">原接法 F</button><button aria-pressed="false">对调后 G</button>
+      </div>
+      <svg viewBox="0 0 540 338" role="img" aria-labelledby="join-description">
+        <title id="join-description">左侧 F 和右侧 S 的三条连接边为橙色</title>
+        <path class="guide" stroke-dasharray="3 5" d="M270 12V326"/>
+        <g class="piece-names"><text x="124" y="24" id="piece">F</text><text x="424" y="24">S</text></g>
+        <path class="unused" id="unused"/>
+        <path class="active" id="active" d="M176 65 C-18 65 -18 283 176 283 M176 65 L158 123 L196 174 L73 194 L176 65 M176 283 L73 194 L158 123 M475 108 L488 244 C560 34 444 25 364 65 L475 108 L364 283 L344 174 L400 162 L475 108 M364 65 L400 162 L488 244 L364 283 L400 162"/>
+        <path class="bridges" id="bridges" d="M176 65 L364 65 M196 174 L344 174 M176 283 L364 283"/>
+        <g class="join-nodes">
+          <g transform="translate(176 65)"><circle r="17"/><text>0</text></g>
+          <g transform="translate(196 174)"><circle r="17"/><text>1</text></g>
+          <g transform="translate(176 283)"><circle r="17"/><text>2</text></g>
+          <g transform="translate(158 123)"><circle r="17"/><text>3</text></g>
+          <g transform="translate(73 194)"><circle r="17"/><text>4</text></g>
+        </g>
+        <g class="join-nodes right">
+          <g transform="translate(475 108)"><circle r="17"/><text>0</text></g>
+          <g transform="translate(344 174)"><circle r="17"/><text>1</text></g>
+          <g transform="translate(488 244)"><circle r="17"/><text>2</text></g>
+          <g transform="translate(364 65)"><circle r="17"/><text>3</text></g>
+          <g transform="translate(364 283)"><circle r="17"/><text>4</text></g>
+          <g transform="translate(400 162)"><circle r="17"/><text>5</text></g>
+        </g>
+      </svg>
+      <figcaption>
+        <div class="cycle-choice" role="group" aria-label="查看覆盖方案中的圈">
+          <button aria-pressed="true">全部</button><button aria-pressed="false">圈 1</button><button aria-pressed="false">圈 2</button><button aria-pressed="false">圈 3</button><button aria-pressed="false" hidden>圈 4</button>
+        </div>
+        <div class="caption" aria-live="polite" aria-atomic="true"><span id="join-count">最少 3 个圈</span><b id="join-detail">合计覆盖 21 条边</b></div>
+        <noscript>启用 JavaScript 可切换连接方式。下文给出了两种结果。</noscript>
+      </figcaption>
+    </figure>
+  </section>
 
+  <article>
+    <section class="chapter" id="hcsd">
+      <h2><span>01</span>替换距离</h2>
+      <div>
+        <h3>局部多一条路径，全图少一个圈</h3>
+        <p>哈密顿圈经过每个顶点恰好一次，最后回到起点。要让图上的每条边都至少出现一次，最少需要几个这样的圈？不同的圈可以共用边。第一次接触这个问题，可以先试试<a href="#graph">五顶点示例</a>。</p>
+        <p>上图由左右两块组成。右侧 <i>S</i> 固定，左侧有两种接法 <i>F</i> 和 <i>G</i>。<a href="#join">切换接法并逐个选圈</a>，你会看到每个圈恰好使用两条橙色连接边。因为它必须从一侧到达另一侧再回来，而总共只有三条连接边。</p>
+        <p>按右端从上到下给连接边编号 1、2、3。分别记下每条边被几个圈跳过，就得到一个三元组。比如 <strong>(2, 0, 1)</strong> 表示两个圈跳过第 1 条边，一个圈跳过第 3 条边。把圈从连接边处剪开，两侧留下的路径必须按同一种跳法配对。</p>
+        <table class="comparison">
+          <thead><tr><th scope="col">路径计数</th><th scope="col">原接法 F</th><th scope="col">对调后 G</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">左侧单独最优</th><td>(1, 1, 0)</td><td>(1, 1, 0)</td></tr>
+            <tr><th scope="row">两侧配对示例</th><td>(2, 0, 1)</td><td>(2, 1, 1)</td></tr>
+            <tr class="accent"><th scope="row">全图最少圈数</th><td>3</td><td>4</td></tr>
+          </tbody>
+        </table>
+        <p>如果只存左侧最优的两条路径，原接法和对调后的接法看起来一样。但原接法还有一组需要三条路径的方案，恰好能和右侧配成三个圈。对调后，左侧无法匹配右侧任何一个三圈方案。<strong>局部省掉的信息，决定了整体的最优解。</strong></p>
+        <h4>替换的影响最大有多大？</h4>
+        <p>记 <i>τ</i> 为覆盖全部边所需的最少哈密顿圈数，⊕ 表示按编号连接两块图的三个端点。让右侧图块 <i>R</i> 遍历所有满足条件的选择，比较两种接法的最大差值。这就是哈密顿圈覆盖替换距离（HCSD）。</p>
+        <div class="formula distance"><i>D</i>(<i>F</i>, <i>G</i>) = sup<sub>R</sub> |<i>τ</i>(<i>F</i> ⊕ <i>R</i>) − <i>τ</i>(<i>G</i> ⊕ <i>R</i>)|</div>
+        <p>给每块图加一个新顶点，将它连到三个端点，就可以单独计算覆盖圈数。论文证明，如果两块图这样计算的最少圈数都是 <i>k</i>，替换距离至多为 <i>k</i> − 1，且这个上界可以达到。上例中 <i>k</i> = 2，所以 <i>D</i>(<i>F</i>, <i>G</i>) 正好为 1。</p>
+        <details>
+          <summary>怎样用有限个三元组算出这个距离？</summary>
+          <p>每块图有三个不同的有序端点。任意一对端点之间都要有经过全部顶点的路径，而且每条内部边至少属于一条这样的路径。覆盖内部边的路径集合须使用至少两种跳法，确保三条连接边都能得到覆盖。</p>
+          <p>每条路径都能重复使用。因此，如果一个可行三元组的每一项都不小于另一个可行三元组，只需保留较小的那个。剩下的有限集合记为 <i>P</i>。例如 <i>P</i>(<i>F</i>) 包含 (1, 1, 0) 和 (2, 0, 1)，而 <i>P</i>(<i>G</i>) 包含 (1, 1, 0) 和 (0, 2, 1)。</p>
+          <p>固定左侧的一个三元组，在替代图块中找出需要补充路径最少的方案。逐项计算缺口，只加正数。对所有原方案取最大的缺口，再反向算一次，两个方向取较大值就是替换距离。论文第 4 节构造了能让这个差值真正出现的外部图。</p>
+        </details>
+        <h4>论文与验证</h4>
+        <p>从 312 种符合条件的有序端点选择中，程序得到 45 个不同的极小三元组集合。每种取一个代表，对 1,035 对图直接求解，全部与拼接公式一致。程序还构造并验证了 19 个测试图，再用拼接公式检查了 2,025 个有序对。</p>
+        <p class="note">New Math Concepts · 2026 年 12 月 13 日英文预印本 · 7 页。论文说明了 AI 的参与，尚未经过独立同行评审。文献检索无法确认首创性。</p>
+        <div class="resources">
+          <a href="https://raw.githubusercontent.com/geneweng/new-math-concepts/main/output/pdf/hamilton-cover-substitution-distance.pdf">论文 PDF ↗</a>
+          <a href="https://github.com/geneweng/new-math-concepts/blob/main/SUBSTITUTION.md">研究笔记与文献 ↗</a>
+          <a href="https://github.com/geneweng/new-math-concepts/tree/main/paper">论文源文件 ↗</a>
+          <a href="https://github.com/geneweng/new-math-concepts/blob/main/substitution.py">验证程序 ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="graph">
+      <h2><span>02</span>五顶点示例</h2>
+      <div>
+        <h3>覆盖九条边，至少要几个圈？</h3>
     <figure aria-label="交互图示，五个顶点的哈密顿圈覆盖">
       <svg class="diagram" viewBox="0 0 500 400" role="img" aria-labelledby="diagram-title diagram-desc">
         <title id="diagram-title">五个顶点，九条边</title>
@@ -69,15 +148,8 @@
         <div class="caption" aria-live="polite" aria-atomic="true"><span id="route">A → B → x → C → y → A</span><b id="covered">覆盖 AB</b></div>
       </figcaption>
     </figure>
-  </section>
-
-  <article>
-    <section class="chapter" id="graph">
-      <h2><span>01</span>图论实验</h2>
-      <div>
-        <h3>覆盖九条边，至少要几个圈？</h3>
         <p>图中有一个三角形 <i>ABC</i>，另外两点 <i>x</i> 和 <i>y</i> 各自连到三角形的三个顶点，彼此不相连。沿边走一圈，经过每个顶点恰好一次再回到起点，就得到一个哈密顿圈。</p>
-        <p>每个圈用掉 5 条边。要让 9 条边都至少出现一次，选两个圈够吗？试着切换<a href="#title">上图中的三个圈</a>，留意橙红色的边。</p>
+        <p>每个圈用掉 5 条边。要让 9 条边都至少出现一次，选两个圈够吗？试着切换<a href="#graph">上图中的三个圈</a>，留意橙红色的边。</p>
         <p>由于 <i>x</i> 和 <i>y</i> 互不相邻，经过它们要用掉 4 条不同的边。每圈只剩 1 条边可用于三角形，所以<strong>至少需要 3 个圈</strong>。图中的三个圈分别用了 AB、BC 和 CA，合起来也覆盖了其余六条边。</p>
         <h4>把问题推广到任意顶点集</h4>
         <p>在图 <i>G</i> 中，取非空真顶点子集 <i>S</i>。删去它后，剩下的连通分量数记作 <i>c</i>(<i>G</i> − <i>S</i>)。一个哈密顿圈在 <i>S</i> 内能使用的边数，最多是</p>
@@ -87,10 +159,10 @@
     </section>
 
     <section class="chapter" id="proof">
-      <h2><span>02</span>证明压缩</h2>
+      <h2><span>03</span>证明压缩</h2>
       <div>
-        <h3>程序怎样找到共同的推理？</h3>
-        <p>我们把 6 条有关圈、路径和路径覆盖的命题写成计数目标。程序先为每题搜索证明，再从 278 个可复用的子证明中挑出一个引理。每个事实、引用和结束符都计入长度。</p>
+        <h3>AI 能从旧证明中创造新概念吗？</h3>
+        <p>替换距离告诉我们，保留哪些信息会影响后续推理。这个问题来自一个更早的实验。我们把 6 条有关圈、路径和路径覆盖的命题写成计数目标。程序先为每题搜索证明，再从 278 个可复用的子证明中挑出一个引理。每个事实、引用和结束符都计入长度。</p>
         <div class="bars" aria-label="固定编码下的证明长度">
           <div>分别证明 <strong>54 字节</strong><div><i style="width:100%"></i></div></div>
           <div>复用一般分量数界 <strong>44 字节</strong><div><i style="width:81.48%"></i></div></div>
@@ -108,7 +180,7 @@
     </section>
 
     <section class="chapter" id="results">
-      <h2><span>03</span>实验结果</h2>
+      <h2><span>04</span>实验结果</h2>
       <div>
         <h3>这个上限能解决多少新问题？</h3>
         <p>对每个顶点集，用内部边总数除以单圈上限，向上取整，就能估计至少需要多少个圈。若上限为负，或上限为零却有内部边，则无法覆盖。我们把这些下界与最大度下界取最大值，再与独立求解器算出的精确答案比较。</p>
@@ -129,8 +201,6 @@
         <p>把一个有 <i>s</i> 个点的完全图和一个有 <i>t</i> 个点的独立集相连，加入两侧之间的全部边。当 1 ≤ <i>t</i> &lt; <i>s</i> 时，最少圈数恰好为</p>
         <div class="formula">⌈ <i>s</i>(<i>s</i> − 1) / [2(<i>s</i> − <i>t</i>)] ⌉</div>
         <p>内部边数给出了下界，已有的顶点拆分定理则保证这个界可以达到。对于所有连通完全多部图，最大度和内部边上限合用也总能给出精确答案吗？57 张小图上没有反例，一般情形仍是本实验的猜想。</p>
-        <h4>换掉图的一部分，最少圈数会怎样变化？</h4>
-        <p>在两张各有 11 个顶点的图中，只把两条连接边的端点对调，最少圈数就从 3 变成了 4。两块图单独覆盖时，最便宜的连接方式却完全相同。我们用<strong>哈密顿圈覆盖替换距离</strong>衡量这种变化的最大值。<a href="https://github.com/geneweng/new-math-concepts/blob/main/output/pdf/hamilton-cover-substitution-distance.pdf">阅读英文论文（PDF）↗</a></p>
         <h4>AI 在实验中做了什么？</h4>
         <p>语言模型选取题目、计数事实和迁移任务，程序在给定语言中合成证明、提取引理并检验图例。模型事先考虑过覆盖问题，结果可能受选题影响。内部边上限也能从经典割约束推出，精确公式的文献首创性尚未确认。</p>
         <div class="resources">
