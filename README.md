@@ -2,6 +2,12 @@
 
 [阅读交互研究页面](https://geneweng.github.io/new-math-concepts/) · 切换哈密顿圈，按顶点数查看实验结果。
 
+**研究论文** · [Hamilton Cover Substitution Distance（PDF）](output/pdf/hamilton-cover-substitution-distance.pdf) · [研究笔记](SUBSTITUTION.md) · [论文源文件与编译方法](paper/) · [验证程序](substitution.py)
+
+两块图的局部最优解完全相同，接到同一张图上，为什么一块需要 3 个哈密顿圈，另一块却需要 4 个？论文提出**哈密顿圈覆盖替换距离**，用替换图的一部分可能引起的最大代价变化，衡量压缩时必须保留哪些信息。第 6 节给出了可以手工验证的例子。
+
+## 研究问题
+
 一个值得检验的假设是，**概念把多份证明中反复出现的推理，变成一个可以单独使用、还能回答别的问题的数学对象。** 研究它时，要分别测量两件事。
 
 1. **回头看**，把定义、证明和每次引用都计入成本，已有知识能缩短多少？
@@ -72,9 +78,10 @@ $$
 ```sh
 python3 -B mine.py
 python3 -B verify.py
+python3 -B substitution.py
 ```
 
-第一条命令打印证明、候选排名和删题结果。第二条命令逐图检查不等式、精确公式和各下界，输出分阶统计及反例的边表。图数据已随仓库提供，可用 nauty 的 `geng` 重新生成。生成参数已按本机 `geng -help` 核对，未通过 Context7 核对其他版本。
+第一条命令打印证明、候选排名和删题结果。第二条命令逐图检查不等式、精确公式和各下界，输出分阶统计及反例的边表。第三条命令复现论文中的替换距离实验，包括对 1,035 对图的直接求解。图数据已随仓库提供，可用 nauty 的 `geng` 重新生成。
 
 ```sh
 for n in 3 4 5 6 7; do geng -cq "$n"; done > data/connected.g6

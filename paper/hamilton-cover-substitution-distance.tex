@@ -1,0 +1,270 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.03in,right=1.03in,top=1.02in,bottom=1.04in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152E39}
+\definecolor{accent}{HTML}{AC3922}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Hamilton Cover Substitution Distance},pdfsubject={Exact replacement costs across three-edge cuts}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Hamilton Cover Substitution Distance}
+\fancyhead[R]{\sffamily\small\color{ink}Graph theory}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Preprint\enspace / \enspace 13 December 2026}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\sect}[1]{\refstepcounter{section}\pdfbookmark[1]{#1}{sec\thesection}\par\addvspace{8pt}\noindent{\Large\bfseries\color{ink}{\color{accent}\thesection}\quad #1}\par\nobreak}
+\newcommand{\topic}[1]{\par\addvspace{6pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\diagram}[3]{\par\addvspace{6pt}\begingroup\centering\includegraphics[width=#2\linewidth]{tmp/pdfs/#1.pdf}\par\endgroup\nopagebreak\refstepcounter{figure}\noindent{\small\color{ink}\textbf{Figure \thefigure.} #3\par}\addvspace{5pt}}
+\newcommand{\N}{\mathbb{N}_0}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\newcommand{\repo}{https://github.com/geneweng/new-math-concepts}
+\begin{document}
+\thispagestyle{first}
+{\sffamily\small\bfseries\color{accent}RESEARCH NOTE\quad /\quad GRAPH THEORY}\par
+\vspace{5pt}
+{\fontsize{27}{30}\selectfont\bfseries\color{ink}Hamilton Cover Substitution Distance\par}
+{\large\itshape How much can a replacement across a three-edge cut cost?\par}
+\vspace{3pt}
+{\sffamily\small New Math Concepts\enspace $\cdot$\enspace 13 December 2026\par}
+{\color{ink}\rule{\linewidth}{.55pt}}\par
+\textbf{Abstract.}
+A Hamilton cover is a collection of Hamilton cycles whose union contains every edge of a graph. We study the largest change in minimum cover size when one side of a labeled three-edge cut is replaced. For pieces admitting all three traversal types and a local cover, we prove that this distance equals the Hausdorff distance between two upward-closed sets of integer triples in the \(\ell_1\) metric. A finite list of minimal triples suffices. The key construction realizes any prescribed triple with at least two positive entries as the unique minimal triple of a simple graph. For pieces of order at most \(n\), a partner of order \(O(n)\) witnesses the distance, and this order is sharp. Two pieces of equal local cost \(k\) can differ by as much as \(k-1\) cycles, even under a permutation of two terminal labels.
+
+\sect{The replacement question}
+Suppose a graph is assembled from two pieces by joining three pairs of terminals. Each Hamilton cycle must cross between the pieces a positive even number of times. It therefore uses exactly two joining edges. The edge it omits determines which two endpoints a spanning path must have on each side.
+\diagram{traversals}{.86}{Two triangles joined at equally labeled terminals. Solid edges form a Hamilton cycle. Each traversal omits one horizontal edge, but visits all six vertices. Dashed edges are unused.}
+To cover all edges with several cycles, the two sides must agree on how often each joining edge is omitted. A cheapest local solution can lose this information. In Section~\ref{sec:example} two labelings of a single piece have identical optimal local counts. One labeling admits a more expensive local option that saves a cycle in the joined graph.
+
+\topic{Relation to earlier work}
+The covering objective has been studied, for example, in random graphs~\cite{ham}. Matching traversal frequencies across three-edge cuts has a long history in traveling salesman problems~\cite{cnp,hn}.
+Boundary fingerprints encode partial Hamiltonian solutions~\cite{finger}. Graph replacement compares pieces by their behavior under all attachments~\cite{replace}. Worst-context distances have also been studied in program semantics~\cite{context}.
+
+Our question is whether actual graph partners can detect every difference between two lists of minimal integer counts. Theorem~\ref{thm:probe} constructs such partners. Theorem~\ref{thm:main} identifies the largest discrepancy they can detect. We make no claim of priority for contextual distances or for matching traversals across a cut.
+
+\newpage
+\sect{The omission profile}
+All graphs are finite, simple and undirected. Write \(\tau(H)\) for the fewest Hamilton cycles covering \(E(H)\), with value \(+\infty\) if none exist. A \emph{piece} \(F\) is a graph with an ordered triple of distinct vertices \(t_1,t_2,t_3\). The join \(F\oplus R\) takes disjoint copies and adds the three edges between corresponding terminals. The cap \(\widehat F\) adds a single new vertex \(z\) adjacent to the three terminals. Put \(k(F)=\tau(\widehat F)\).
+
+A type \(i\) path is a spanning path between the two terminals other than \(t_i\). It visits \(t_i\) internally. A piece is \emph{admissible} if all three types exist and every edge lies on a path of some type. Unless stated otherwise, all pieces and partners below are admissible.
+
+A multiset of such paths is \emph{feasible} if it covers all edges of \(F\) and uses at least two types. Closing the paths through \(z\) shows that this is precisely the condition for a cover of \(\widehat F\). Let \(U(F)\subseteq\N^3\) consist of the feasible type-count triples, and let the \emph{omission profile} \(P(F)\) consist of the coordinatewise minimal elements of \(U(F)\). Write \(|x|=\sum_i x_i\) and \(x\vee y=(\max(x_i,y_i))_{i=1}^3\).
+
+\begin{lemma}\label{lem:finite}
+The nonempty set \(U(F)\) is the upward closure of the finite set \(P(F)\). Each \(p\in P(F)\) satisfies \(|p|\le |E(F)|+3\), and \(k(F)=\min_{p\in P(F)}|p|\).
+\end{lemma}
+\begin{proof}
+Take all available paths to obtain feasibility. A path of any desired type can be added, so every larger vector is feasible. Every vector dominates a minimal one by finite descent. In a cover realizing a minimal triple, each cycle on \(\widehat F\) must contain an edge used by no other cycle, or it could be deleted. Distinct cycles thus require distinct private edges. The cap has \(|E(F)|+3\) edges. The last claim follows by minimizing the total count.
+\end{proof}
+
+\begin{lemma}[Joining identity]\label{lem:join}
+For every pair of admissible pieces,
+\begin{equation}\label{eq:join}
+\tau(F\oplus R)=\min_{x\in U(F)\cap U(R)} |x|
+=\min_{p\in P(F),\,r\in P(R)} |p\vee r|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Cut each cycle of a cover at the two joining edges it uses. The resulting two paths have the same type. Covering all joining edges requires at least two types, so the common count vector belongs to both sets. Conversely, given such a vector, pair the paths of each type bijectively across the cut. Each pair makes a single spanning cycle and the union covers every edge. Repetitions of a path are allowed because it may be paired with different paths on the other side. Duplicate whole cycles, if any, can be dropped. The second equality follows from upward closure.
+\end{proof}
+
+\topic{The distance}
+Define the \emph{Hamilton cover substitution distance} (HCSD) between labeled pieces by
+\begin{equation}\label{eq:def}
+ D(F,G)=\sup_R\big|\tau(F\oplus R)-\tau(G\oplus R)\big|.
+\end{equation}
+The supremum ranges over all admissible partners, of arbitrary order. Terminal labels stay fixed. We next construct partners that isolate individual count vectors.
+
+\newpage
+\sect{Forcing one omission count}
+For \(x\in\N^3\) write \(\operatorname{supp}(x)=\{i:x_i>0\}\). We first impose a lower bound on one coordinate without constraining the other two beyond the requirement to use two types.
+
+\begin{lemma}\label{lem:block}
+For every integer \(d\ge0\) there is an admissible block \(B_d\) with terminals \((u,a,b)\) such that
+\[
+ U(B_d)=\{x\in\N^3:x_1\ge d,\ |\operatorname{supp}(x)|\ge2\}.
+\]
+It has three vertices for \(d=0\), and \(2r\) vertices otherwise, where \(r\) is the least integer with \(\binom r2\ge d\).
+\end{lemma}
+\begin{proof}
+For \(d=0\) take a triangle. For \(d>0\) start with the complete bipartite graph on parts \(X,Y\) of size \(r\), with \(u\in X\) and \(a,b\in Y\). Add \(d\) distinct edges inside \(X\), chosen below. A spanning path has \(2r-1\) edges. Since \(Y\) is independent, the degree sum on \(Y\) counts precisely the edges between the parts. It is \(2r-2\) for an \(a,b\) path and \(2r-1\) for the other types. Hence only a path omitting \(u\) as an endpoint can cover an added edge, and it covers exactly one.
+
+For sufficiency, the following paths also cover the bipartite edges. A string denotes vertices in traversal order. For \(d=1\), set \(X=\{u,v\}\) and \(Y=\{a,b\}\). Use \(auvb\) and \(avbu\). For \(d=2\), set \(X=\{u,v,w\}\), \(Y=\{a,b,y\}\), and add \(uv,vw\). Use
+\[
+ auyvwb,\qquad avuywb,\qquad awyvbu .
+\]
+In both cases these are \(d\) paths from \(a\) to \(b\) and one from \(a\) to \(u\). Interchanging \(a,b\) gives the other possible additional type.
+
+For \(d\ge3\), we have \(r\le d\). Include a cycle in the order \(x_0,\ldots,x_{r-1}\) of \(X\) and add arbitrary chords up to \(d\) edges. Label the other vertices of \(Y\) by \(y_1,\ldots,y_{r-2}\). Take all \(r\) cyclic shifts of the \(X\) indices in this path, where the pairs \((y_j,x_{j+1})\) occur once each in increasing order of \(j\),
+\[
+ a,\ x_0,\ x_1,\ y_1,\ x_2,\ \ldots,\ y_{r-2},\ x_{r-1},\ b .
+\]
+Each vertex of \(Y\) is adjacent along these paths to every vertex of \(X\), and every cycle edge is covered once. For each chord choose one further path of this form with its ends in the first two \(X\) positions. This gives \(d\) paths of type 1.
+
+For any \(d>0\) the other types exist by alternation in the complete bipartite graph. Add paths of the required types to reach the prescribed counts. The constructions cover all edges and prove admissibility.
+\end{proof}
+
+\diagram{shifts}{.86}{The three shifts for \(d=3\). The top row is \(X\). Each path uses one edge within \(X\) and the three paths together cover all nine edges between the rows. Crossings are not vertices.}
+
+\newpage
+\sect{Realizing any single minimal triple}
+\begin{theorem}[Realization]\label{thm:probe}
+For each \(p\in\N^3\) having at least two positive entries there is an admissible simple piece \(T_p\) with \(P(T_p)=\{p\}\). The least possible order of such a piece is \(\Theta(\sqrt{|p|})\), uniformly over these triples.
+\end{theorem}
+
+\begin{proof}
+Take disjoint blocks \(B_{p_i}\) for \(i=1,2,3\), with terminals \((u_i,a_i,b_i)\) as in Lemma~\ref{lem:block}. Add the three edges \(a_i b_{i+1}\), with indices taken modulo three. Use \(u_1,u_2,u_3\), in this order, as the external terminals of \(T_p\). Cap them with \(z\). The three blocks form a triangle and each has exactly one edge to \(z\).
+
+Contracting each block to a vertex and discarding internal edges produces \(K_4\). Every Hamilton cycle in the cap crosses the three edges incident with each block exactly twice. Its restriction to each block is therefore a spanning path. The contracted cycle is a four-cycle, whose complement in \(K_4\) is a perfect matching.
+\diagram{skeleton}{.85}{The three four-cycles after contraction. Each numbered vertex stands for a block. The dashed perfect matching is determined by the omitted edge at \(z\). At each numbered vertex the three local omissions occur once each across the three patterns.}
+If the global type is \(i\), the omitted edge at \(z\) is \(zu_i\), so block \(i\) must use a path of local type 1. At every block, the global types correspond bijectively to the three local types. Thus a cover with triple \(x\) gives local count triples that are permutations of \(x\), with first entry \(x_i\) at block \(i\). The block lemma forces \(x_i\ge p_i\).
+
+Conversely, take \(x\ge p\) and prescribe \(x_i\) copies of the four-cycle omitting edge \(zi\) in the contracted graph. Since \(p\) has at least two positive coordinates, these patterns cover all six edges of \(K_4\). At block \(i\) the prescribed counts use at least two types and have first entry at least \(p_i\). By Lemma~\ref{lem:block} we may choose a feasible collection there. Assign each path to a copy of the corresponding pattern, independently in each block. Expanding the three numbered vertices along these paths turns each four-cycle into a Hamilton cycle. Together they cover the cap.
+
+All three types individually exist, since every block allows every traversal. The cover just constructed establishes coverage of all internal edges. Hence \(T_p\) is admissible and \(U(T_p)=\{x:x\ge p\}\).
+
+Finally each block has order \(O(1+\sqrt{p_i})\). Since \(\sum_i\sqrt{p_i}\le\sqrt{3|p|}\), the construction has order \(O(\sqrt{|p|})\). A simple piece of order \(n\) with this profile must satisfy \(|p|\le\binom n2+3\) by Lemma~\ref{lem:finite}. This gives the matching lower bound.
+\end{proof}
+
+\textbf{Reading an individual count from a graph.}
+For any admissible \(F\) and any \(p\) as above, Lemma~\ref{lem:join} now gives a test for membership,
+\[
+ p\in U(F)\quad\Longleftrightarrow\quad \tau(F\oplus T_p)=|p|.
+\]
+Indeed, every feasible common vector is at least \(p\) coordinatewise. The only one with total \(|p|\) is \(p\) itself. This explains why a feasible triple can matter even when it costs more than a cheapest cover of the cap.
+
+\newpage
+\sect{An exact formula and sharp bounds}
+Write \(a_+=\max(a,0)\). The directed cost of substituting \(G\) for \(F\) is governed by the extra paths of each type needed to meet a feasible demand of \(G\).
+
+\begin{theorem}[Substitution formula]\label{thm:main}
+For admissible pieces \(F,G\), put
+\begin{equation}\label{eq:A}
+ A(F,G)=\max_{p\in P(F)}\min_{q\in P(G)}\sum_{i=1}^3(q_i-p_i)_+ .
+\end{equation}
+Then
+\[
+ \max_R\big(\tau(G\oplus R)-\tau(F\oplus R)\big)=A(F,G),\qquad
+ D(F,G)=\max\{A(F,G),A(G,F)\}.
+\]
+In particular, the supremum in \eqref{eq:def} is attained.
+\end{theorem}
+\begin{proof}
+Fix \(R\) and let \(x\) minimize \(|x|\) in \(U(F)\cap U(R)\). Choose \(p\in P(F)\) with \(p\le x\), then choose \(q\in P(G)\) minimizing the inner sum for \(p\). The vector \(x\vee q\) belongs to \(U(G)\cap U(R)\). By Lemma~\ref{lem:join},
+\[
+ \tau(G\oplus R)-\tau(F\oplus R)
+ \le |x\vee q|-|x|=\sum_i(q_i-x_i)_+
+ \le \sum_i(q_i-p_i)_+\le A(F,G).
+\]
+Now take a maximizing \(p\) in \eqref{eq:A} and the partner \(T_p\) from Theorem~\ref{thm:probe}. The two costs are \(|p|\) and \(\min_{q\in P(G)}|p\vee q|\). Their difference is \(A(F,G)\). Exchanging \(F,G\) proves the second equality.
+\end{proof}
+
+\textbf{Metric interpretation.}
+For a fixed \(x\), its nearest point in \(\{y:y\ge q\}\) in the \(\ell_1\) metric is \(x\vee q\). Distance to \(U(G)\) therefore decreases weakly as \(x\) increases. Its supremum on \(U(F)\) is \(A(F,G)\). Thus \(D\) is the Hausdorff distance of the two upward-closed sets. It is a pseudometric on labeled pieces, with zero distance precisely for equal profiles. Any summary predicting the optimum against every partner must distinguish unequal profiles.
+
+\begin{corollary}\label{cor:sharp}
+If \(k(F)=k(G)=k\), then \(D(F,G)\le k-1\). Equality occurs for every \(k\ge2\), even if \(G\) is obtained from \(F\) by swapping two labels.
+\end{corollary}
+\begin{proof}
+Fix a cheapest \(q\) for \(G\). Its support meets that of every \(p\in P(F)\), so the sum of their coordinatewise minima is at least one. Hence \(\sum_i(q_i-p_i)_+\le k-1\). Reverse the roles for the other direction. Take \(F=T_{(k-1,1,0)}\) and exchange labels 1 and 3 to obtain \(G\). With a copy of \(F\) as partner the costs are \(k\) and \(2k-1\).
+\end{proof}
+
+\textbf{Witness size.}
+For pieces of order at most \(n\), the maximizing triple has size \(O(n^2)\) by Lemma~\ref{lem:finite}, so a partner of order \(O(n)\) suffices. This is sharp in the worst case. For the preceding extremal pair, either join with \(R\) costs at least \(k\) and at most \(k+k(R)-1\) by the same support argument. A gap of \(k-1\) forces \(k(R)\ge k\), hence order \(\Omega(\sqrt k)\). The two original pieces have order \(\Theta(\sqrt k)\).
+
+\textbf{How many distinctions survive?}
+Even the singleton profiles give \(\Omega(n^6)\) pairwise distinguishable pieces of order at most \(n\). Choose each of the three coordinates independently between 1 and \(\lfloor c n^2\rfloor\). For a sufficiently small fixed \(c>0\) and all large \(n\), Theorem~\ref{thm:probe} realizes each triple within the vertex budget. Each pair has positive distance. Any fixed-length binary summary that predicts every joined optimum therefore requires at least \(6\log_2 n-O(1)\) bits.
+
+\newpage
+\sect{When a costlier local cover saves a cycle}\label{sec:example}
+The sharp example changes the cheapest triple. We now keep \emph{all} cheapest triples unchanged. Consider the pieces below. Vertices are local to each row, and \(ij\) denotes the edge \(\{i,j\}\). The two labelings of the five-vertex graph have the same capped graph.
+\begin{center}
+\begin{tabular}{@{}clc@{}}
+\toprule
+Piece & Internal edges & Ordered terminals\\
+\midrule
+\(F\)& \(02,\ 03,\ 13,\ 04,\ 14,\ 24,\ 34\) & \((0,1,2)\)\\
+\(G\)& Same as \(F\) & \((1,0,2)\)\\
+\(S\)& \(02,\ 03,\ 23,\ 04,\ 14,\ 24,\ 05,\ 15,\ 25,\ 35,\ 45\) & \((3,1,4)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{The two labelings.}
+Following consecutive adjacent vertices gives the complete path list for \(F\) up to reversal.
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Type & Endpoints & Spanning paths in \(F\)\\
+\midrule
+1 & \(1,2\) & \(13042,\ 13402,\ 14302\)\\
+2 & \(0,2\) & \(03142\)\\
+3 & \(0,1\) & \(02431\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Edge \(04\) forces type 1. If type 2 is absent, then covering \(14\) requires \(14302\), a different type 1 path from the one covering \(04\). Type 3 is then needed for a second type. The paths \(13402,03142\) realize \((1,1,0)\), while \(13402,14302,02431\) realize \((2,0,1)\). Swapping labels gives
+\[
+ P(F)=\{(1,1,0),(2,0,1)\},\qquad P(G)=\{(1,1,0),(0,2,1)\}.
+\]
+
+\textbf{The partner.}
+We claim that a three-path cover of \(S\) using type 2 must have triple \((0,1,2)\). In \(S\), vertex 1 has only neighbors 4 and 5. A type 1 path containing \(45\) would consist only of \(154\), since its endpoints are 1 and 4. A type 2 path containing \(45\) would close the triangle \(4154\). Hence some path must be type 3 and contain \(45\).
+
+Consider the six edges \(04,24,05,25,35,45\). A type 3 path using \(45\) has an end segment \(145\) or \(154\), so covers only two of these edges. A type 2 path starts \(415\) when oriented from terminal 4 and covers just one. A type 1 path starts \(15\) and ends at 4, so covers at most two. Any type 3 path covers at most three, since one of the four incidences at 4 and 5 goes to vertex 1. Thus a three-path cover using type 2 would need a second type 3 path. Its only possible triple is \((0,1,2)\).
+
+\textbf{The distinction.}
+The preceding count excludes every three-path cover shared with \(G\), since \((0,1,2)\notin U(G)\). The three paths \(150324,153204,302541\) cover \(S\) with triple \((2,0,1)\), which \(F\) can match. The path \(302514\) also supplies type 2 in \(S\), proving admissibility. As \(S\) has eleven edges, two paths cannot suffice. Adding a type 2 path to \((2,0,1)\) gives \((2,1,1)\), feasible for \(G\) as well. Consequently
+\[
+ \tau(F\oplus S)=3,\qquad \tau(G\oplus S)=4,\qquad D(F,G)=1 .
+\]
+The last equality follows from Corollary~\ref{cor:sharp} with \(k=2\).
+
+\newpage
+\sect{Computational checks and scope}
+We enumerated connected simple graphs of orders three through five using one graph per isomorphism class from the repository's graph6 data. For each graph we tried every ordered triple of distinct terminals, retaining assignments related by automorphisms. Of these assignments, 312 were admissible and gave 45 different profiles.
+
+The algorithm enumerates cycles of the cap and branches on a still-uncovered edge, trying each Hamilton cycle that contains it. It prunes any branch whose counts dominate a feasible vector already found. For a stronger test, consider uncovered edges that occur only in cycles of type \(i\). Divide their number by the maximum number of such edges a single cycle can cover, rounding up. This is a lower bound on the additional type \(i\) count. The search is exponential.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Cases passed\\
+\midrule
+Whole-graph optima versus \eqref{eq:join}, one representative per profile & \(1{,}035/1{,}035\)\\
+Constructed pieces \(T_p\) with a verified singleton profile & \(19/19\)\\
+Directed costs versus maxima over the verified tests & \(2{,}025/2{,}025\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each unordered pair, including self-pairs, the first check solves set cover on the joined graph directly. The second enumerates capped covers of the constructed graphs for all distinct minimal triples encountered. The third reuses the joining identity on those verified profiles. The example in Section~\ref{sec:example} was selected by search and separately checked on both eleven-vertex joins.
+
+With four joining edges a Hamilton cycle can cross four times, leaving two paths on each side. Which endpoint pairings can occur together, and can small test graphs still detect every distinction that affects the optimum?
+
+{\small\textbf{Reproducibility and disclosure.} Run \texttt{python3 -B substitution.py} from the \href{\repo}{project repository}. The project used OpenAI Codex to develop the construction, search for examples, write verification code and draft this preprint. The finite tests supplement the proofs.\par}
+
+\begingroup
+\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
+\bibitem{ham} N. Dragani\'c, S. Glock, D. Munh\'a Correia and B. Sudakov. Optimal Hamilton covers and linear arboricity for random graphs. \arxiv{2310.11580}, 2023.
+\bibitem{cnp} G. Cornu\'ejols, D. Naddef and W. R. Pulleyblank. The traveling salesman problem in graphs with 3-edge cutsets. \emph{J. ACM} 32 (1985), 383--410.
+\bibitem{hn} A. Haddadan and A. Newman. Towards improving Christofides algorithm on fundamental classes by gluing convex combinations of tours. \arxiv{1907.02120}, v3, 2022, \S1.3.
+\bibitem{finger} R. Curticapean, N. Lindzey and J. Nederlof. A tight lower bound for counting Hamiltonian cycles via matrix rank. \arxiv{1709.02311}, 2017.
+\bibitem{replace} B. M. P. Jansen and J. J. H. M. Wulms. Lower bounds for protrusion replacement by counting equivalence classes. \href{https://doi.org/10.4230/LIPIcs.IPEC.2016.17}{\emph{LIPIcs} 63 (2017), 17:1--17:12}.
+\bibitem{context} R. Crubill\'e and U. Dal Lago. Metric reasoning about \(\lambda\)-terms. The general case (long version). \arxiv{1701.05521}, 2017.
+\end{thebibliography}
+\endgroup
+\end{document}

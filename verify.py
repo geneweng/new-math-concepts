@@ -85,6 +85,11 @@ def needed(demand, capacity):
 
 def evaluate(code, lemma):
     n, edges = read_graph(code)
+    return evaluate_graph(n, edges, lemma)
+
+
+def evaluate_graph(n, edges, lemma):
+    """Compare the counting bounds with the exact cover on a connected graph."""
     full = (1 << n) - 1
     adj = [0] * n
     ids = {}
